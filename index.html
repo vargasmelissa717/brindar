@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brindar · Regalos con causa</title>
+<meta name="description" content="Regalos navideños con destilado de agave de Oaxaca, listos con moño y tarjeta. En CDMX en 48 horas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root { --verde:#0B5D4B; --noche:#08483A; --tinte:#E8F0EC; --marfil:#FAF7F0; --blanco:#FFFDF9; --linea:#E2D9C8; --oro:#C2964B; --oro-texto:#85601F; --nogal:#2A2420; --suave:#574E47; --cereza:#8E1B2E;
+  --display:"Young Serif", Georgia, serif; --cuerpo:"Atkinson Hyperlegible", "Segoe UI", Arial, sans-serif; color-scheme: light; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin:0; background:var(--marfil); color:var(--nogal); font:400 1rem/1.5 var(--cuerpo); padding-bottom: 84px; }
+img { display:block; max-width:100%; }
+a { color: var(--verde); }
+h1,h2,h3 { font-family:var(--display); font-weight:400; line-height:1.15; margin:0; }
+p { margin:0; }
+:focus-visible { outline:3px solid var(--oro-texto); outline-offset:3px; }
+.cont { max-width: 1120px; margin: 0 auto; padding: 0 14px; }
+
+/* Barra */
+.barra { position: sticky; top:0; z-index:30; background:var(--noche); }
+.barra .cont { display:flex; align-items:center; justify-content:space-between; min-height:60px; gap:10px; }
+.barra img { height:34px; width:auto; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 20px; border-radius:999px; border:2px solid var(--verde); background:var(--verde); color:#fff; font:700 1rem/1.2 var(--cuerpo); text-decoration:none; cursor:pointer; }
+.btn:hover { background:var(--noche); border-color:var(--noche); }
+.btn.claro { background:#fff; color:var(--verde); border-color:#fff; min-height:42px; padding:8px 16px; font-size:.95rem; }
+.btn.ancho { width:100%; font-size:1.1rem; min-height:54px; }
+.wa::before { content:""; width:20px; height:20px; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z'/%3E%3C/svg%3E") center/contain no-repeat; }
+
+/* Entrada: una línea */
+.entrada { background:var(--verde); color:#EEF4F1; text-align:center; padding:10px 14px; font-size:.95rem; }
+.entrada b { color:#E7CC94; }
+
+/* Secciones */
+section { padding: 22px 0 8px; }
+.titulo { font-size:1.45rem; color:var(--verde); margin: 0 0 14px; }
+.rejilla { display:grid; gap:18px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .rejilla { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (min-width: 1040px) { .rejilla { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+
+/* Tarjeta de producto */
+.prod { background:var(--blanco); border:1px solid var(--linea); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; }
+.foto { position:relative; aspect-ratio: 4 / 5; background:#F2EEE7; }
+.foto img { width:100%; height:100%; object-fit:cover; }
+.foto .etq { position:absolute; left:12px; top:12px; background:rgba(255,253,249,.94); color:var(--verde); font-weight:700; font-size:.85rem; padding:4px 10px; border-radius:999px; }
+.cuerpo { padding:14px 14px 16px; display:flex; flex-direction:column; gap:10px; flex:1; }
+.cuerpo h3 { font-size:1.3rem; }
+.origen { color:var(--suave); font-size:.92rem; }
+.precio { font-family:var(--display); font-size:1.9rem; line-height:1; }
+.precio small { font-family:var(--cuerpo); font-size:.82rem; color:var(--suave); margin-left:6px; }
+.opc { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.opc button { min-height:48px; border-radius:12px; border:1.5px solid var(--linea); background:#fff; font:700 .92rem/1.2 var(--cuerpo); color:var(--nogal); cursor:pointer; padding:6px 8px; }
+.opc button[aria-pressed="true"] { border-color:var(--verde); background:var(--tinte); color:var(--verde); box-shadow: inset 0 0 0 1px var(--verde); }
+.opc button span { display:block; font-weight:400; font-size:.85rem; color:var(--suave); }
+.colores { display:flex; gap:8px; }
+.colores button { flex:1; min-height:44px; border-radius:12px; border:1.5px solid var(--linea); background:#fff; font:700 .9rem var(--cuerpo); cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; }
+.colores button i { width:16px; height:16px; border-radius:50%; border:1px solid #0003; }
+.colores button[aria-pressed="true"] { border-color:var(--verde); background:var(--tinte); }
+.piezas { display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:4px; }
+.piezas button { flex:0 0 72px; scroll-snap-align:start; border:2px solid var(--linea); border-radius:10px; overflow:hidden; padding:0; background:#F2EEE7; cursor:pointer; position:relative; }
+.piezas button img { width:100%; aspect-ratio:4/5; object-fit:cover; }
+.piezas button b { position:absolute; left:4px; top:4px; background:#fffd; font-size:.75rem; padding:0 5px; border-radius:6px; }
+.piezas button[aria-pressed="true"] { border-color:var(--verde); box-shadow:0 0 0 2px var(--verde); }
+.nota { font-size:.85rem; color:var(--suave); }
+.prod .btn { margin-top:auto; }
+
+/* Empresas */
+.empresas { background:var(--tinte); border-radius:16px; overflow:hidden; display:grid; }
+@media (min-width: 720px) { .empresas { grid-template-columns: 1fr 1fr; } }
+.empresas .foto { aspect-ratio: 4/3; }
+.empresas .cuerpo ul { margin:0; padding-left:1.1em; display:grid; gap:4px; }
+
+/* Otros (compactos) */
+.mini { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:12px; }
+@media (min-width: 720px) { .mini { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+.mini .prod .cuerpo { padding:10px; gap:6px; }
+.mini h3 { font-size:1rem; }
+.mini .precio { font-size:1.35rem; }
+.mini .btn { min-height:44px; font-size:.92rem; padding:8px 10px; }
+
+/* Plegables */
+details { background:var(--blanco); border:1px solid var(--linea); border-radius:12px; padding:0 14px; margin-bottom:8px; }
+summary { cursor:pointer; font-weight:700; min-height:50px; display:flex; align-items:center; color:var(--verde); }
+details > div { padding:0 0 14px; display:grid; gap:8px; font-size:.95rem; }
+footer { padding:18px 0 24px; font-size:.85rem; color:var(--suave); display:grid; gap:6px; }
+
+/* Botón fijo */
+.fijo { position:fixed; left:0; right:0; bottom:0; z-index:30; background:rgba(250,247,240,.97); border-top:1px solid var(--linea); padding:10px 14px calc(10px + env(safe-area-inset-bottom)); }
+.fijo .btn { width:100%; max-width:520px; margin:0 auto; display:flex; }
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="cont">
+    <img src="img/logo-crema.svg" alt="Brindar · Regalos con causa" width="104" height="34">
+    <a class="btn claro" href="#empresas">Empresas</a>
+  </div>
+</header>
+<p class="entrada">Regalos con <b>destilado de agave de Oaxaca</b> · listos con moño y tarjeta · <b>en CDMX en 48 h</b></p>
+
+<main class="cont">
+  <section aria-labelledby="h-destilado">
+    <h2 class="titulo" id="h-destilado">Regalos con destilado de agave</h2>
+    <div class="rejilla" id="destilado"></div>
+  </section>
+
+  <section id="empresas" aria-labelledby="h-emp">
+    <div class="empresas">
+      <div class="foto"><img src="img/f/premium-3v.jpg" alt="Regalo premium Casa Madero 3V con botana, moño y tarjeta" loading="lazy"></div>
+      <div class="cuerpo">
+        <h2 class="titulo" id="h-emp" style="margin:0">Para tu equipo o tus clientes</h2>
+        <p class="precio">desde $990 <small>por regalo</small></p>
+        <ul>
+          <li>Desde 6 regalos; puedes combinar opciones</li>
+          <li>Facturamos · anticipo del 50%</li>
+          <li>Pedidos hasta el 15 de diciembre; entrega a más tardar el 19</li>
+        </ul>
+        <a class="btn ancho wa" id="cta-empresas" href="#" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-otros">
+    <h2 class="titulo" id="h-otros">Más regalos</h2>
+    <div class="mini" id="otros"></div>
+  </section>
+
+  <section aria-label="Más información">
+    <details><summary>¿Cómo pido y cuánto cuesta el envío?</summary><div>
+      <p>Toca «Pedir por WhatsApp»: el mensaje ya va escrito con tu elección. Agrega cantidad, fecha y código postal, y te confirmamos disponibilidad, envío y total antes de pagar.</p>
+      <p>Pagas por transferencia o link de pago con tarjeta, al mismo precio. En CDMX lo recibes en 48 horas desde tu pago. Pedidos hasta el 20 de diciembre. Envío no incluido.</p>
+    </div></details>
+    <details><summary>¿Qué trae el saquito de botanas?</summary><div>
+      <p>De 765 a 955 g de botanas mexicanas artesanales: churritos de amaranto, obleas de chocolate, cacahuates, alegrías, palanqueta, tamarindo y más, según el surtido.</p>
+      <p><b>Alergias:</b> puede contener cacahuate, chocolate, amaranto, ajonjolí y otras semillas. Avísanos antes de pagar.</p>
+    </div></details>
+    <details><summary>¿Quién hace lo que regalas?</summary><div>
+      <p><b>Maestra Minerva García</b>, San Dionisio Ocotepec, Oaxaca: maguey espadín capón, 47%.</p>
+      <p><b>Maestro Óscar Vázquez</b>, San Agustín Amatengo, Oaxaca: horno cónico bajo tierra, molienda con tahona y doble destilación en alambique de cobre, 49%.</p>
+      <p><b>Familia Canales</b>, San Martín Tilcajete, el pueblo de los alebrijes: botellas pintadas a mano, cada una es pieza única.</p>
+      <p><b>Taller Vioart</b>, Metepec: botellas de cerámica japonesa yohen hechas a mano.</p>
+    </div></details>
+    <details><summary>Regalos con causa</summary><div>
+      <p>Esta temporada, Brindar apoya una cirugía de glaucoma y sus gastos pre y posoperatorios.</p>
+    </div></details>
+  </section>
+
+  <footer>
+    <p><b>WhatsApp:</b> <a href="https://wa.me/525510786572" target="_blank" rel="noopener">55 1078 6572</a> · <a href="https://www.instagram.com/brindar.regalos/" target="_blank" rel="noopener">Instagram @brindar.regalos</a></p>
+    <p>Venta de bebidas alcohólicas solo a mayores de 18 años. Evite el exceso. Precios finales con IVA; envío no incluido.</p>
+  </footer>
+</main>
+
+<div class="fijo"><a class="btn ancho wa" href="https://wa.me/525510786572?text=Hola%2C%20quiero%20pedir%20un%20regalo%20de%20Brindar." target="_blank" rel="noopener">Pedir por WhatsApp</a></div>
+
+<script>
+var WA = "525510786572";
+function fmt(n) { return "$" + n.toLocaleString("es-MX"); }
+function enlace(t) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(t); }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+var PIEZAS = [["01","Mariposa monarca"],["02","Venado y ave"],["03","Gallo y nopal"],["04","Venado verde y naranja"],["05","Lagartija azul"],["06","Colibrí"],["08","Flores morado"],["09","Espiral turquesa"],["10","Grecas amarillas"],["11","Geométrico negro y dorado"],["12","Grecas de colores"],["13","Ave en azul"],["14","Nochebuenas"],["15","Ave en turquesa"],["16","Girasol y venado"],["17","Flores y ave en blanco"],["18","Mariposa en rosa"],["19","Venado y grecas"],["20","Colibrí y grecas doradas"],["21","Colibrí y nopal"],["22","Lagartija"],["23","Agave en morado"],["24","Agave y grecas"],["25","Nopal en azul"],["26","Gallo en turquesa"],["27","Flores en verde"],["28","Espiral rosa"]];
+var COLORES = [["azul","#2F5C8F","img/f/ceramica-azul.jpg"],["negro","#222","img/f/ceramica-negro.jpg"],["blanco","#F4F1EA","img/f/ceramica-blanco.jpg"]];
+
+var DEST = [
+  { id:"minerva", nombre:"Destilado de la maestra Minerva García", origen:"Espadín capón · San Dionisio Ocotepec, Oaxaca · 750 ml",
+    regalo:{ precio:990, foto:"img/f/minerva-lisa.jpg" }, sola:{ precio:590, foto:"img/f/minerva-sola.jpg" } },
+  { id:"oscar", nombre:"Destilado del maestro Óscar Vázquez", origen:"Espadín capón · San Agustín Amatengo, Oaxaca · 300 ml",
+    regalo:{ precio:990, foto:"img/f/oscar-regalo.jpg" }, sola:{ precio:520, foto:"img/f/oscar-300.jpg" } },
+  { id:"pintada", nombre:"Botella pintada a mano", origen:"Familia Canales · San Martín Tilcajete · destilado de la maestra Minerva García · 750 ml", piezas:true,
+    regalo:{ precio:1490, foto:"img/f/minerva-pintada.jpg" }, sola:{ precio:1120, foto:null } },
+  { id:"ceramica", nombre:"Destilado en cerámica", origen:"Cerámica yohen hecha a mano en Metepec · destilado del maestro Óscar Vázquez · 300 ml", colores:true,
+    regalo:{ precio:1490, foto:null }, sola:{ precio:1170, foto:null } }
+];
+var OTROS = [
+  { nombre:"Saquito de botanas", precio:450, foto:"img/f/saquito.jpg", txt:"Saquito de botanas con moño y tarjeta" },
+  { nombre:"Vino L.A. Cetto + botanas", precio:890, foto:"img/f/vino-la-cetto.jpg", txt:"Regalo con vino L.A. Cetto Cabernet Sauvignon y saquito de botanas" },
+  { nombre:"Vino Santo Tomás + botanas", precio:890, foto:"img/f/vino-santo-tomas.jpg", txt:"Regalo con vino Santo Tomás Misión y saquito de botanas" },
+  { nombre:"Premium Casa Madero 3V", precio:1300, foto:"img/f/premium-3v.jpg", txt:"Regalo premium con vino Casa Madero 3V y botana premium" }
+];
+var est = {};
+DEST.forEach(function (d) { est[d.id] = { op:"regalo", pieza:"01", color:0 }; });
+
+function fotoDe(d) {
+  var e = est[d.id];
+  if (d.colores) return COLORES[e.color][2];
+  if (d.piezas && (e.op === "sola" || e.elegida)) return "img/f/pieza-" + e.pieza + ".jpg";
+  return d[e.op].foto;
+}
+function pedido(d) {
+  var e = est[d.id], p = d[e.op].precio;
+  var t = "Hola, quiero pedir: " + d.nombre + (e.op === "regalo" ? ", regalo con saquito de botanas" : ", botella sola con moño y tarjeta") + " (" + fmt(p) + ")";
+  if (d.piezas) t += ", pieza " + (+e.pieza);
+  if (d.colores) t += ", color " + COLORES[e.color][0];
+  return t + ". ¿Me ayudas con el pedido?";
+}
+function tarjeta(d) {
+  var e = est[d.id], p = d[e.op].precio;
+  var h = '<article class="prod" id="p-' + d.id + '"><div class="foto"><img src="' + fotoDe(d) + '" alt="' + esc(d.nombre) + '"' + (d.id === "minerva" ? '' : ' loading="lazy"') + '>' + (d.piezas ? '<span class="etq">Piezas únicas</span>' : '') + '</div><div class="cuerpo">';
+  h += '<h3>' + esc(d.nombre) + '</h3><p class="origen">' + esc(d.origen) + '</p>';
+  h += '<p class="precio">' + fmt(p) + '<small>envío aparte</small></p>';
+  h += '<div class="opc" role="group" aria-label="Presentación">' +
+    '<button type="button" data-d="' + d.id + '" data-op="regalo" aria-pressed="' + (e.op === "regalo") + '">Con saquito<span>' + fmt(d.regalo.precio) + '</span></button>' +
+    '<button type="button" data-d="' + d.id + '" data-op="sola" aria-pressed="' + (e.op === "sola") + '">Botella sola<span>' + fmt(d.sola.precio) + '</span></button></div>';
+  if (d.colores) {
+    h += '<div class="colores" role="group" aria-label="Color">' + COLORES.map(function (c, i) { return '<button type="button" data-d="' + d.id + '" data-color="' + i + '" aria-pressed="' + (e.color === i) + '"><i style="background:' + c[1] + '"></i>' + c[0] + '</button>'; }).join("") + '</div>';
+  }
+  if (d.piezas) {
+    h += '<p class="nota">Elige tu pieza (' + PIEZAS.length + ' disponibles). Te confirmamos que siga libre antes de pagar.</p><div class="piezas" role="group" aria-label="Piezas pintadas a mano">' +
+      PIEZAS.map(function (x) { return '<button type="button" data-d="' + d.id + '" data-pieza="' + x[0] + '" aria-pressed="' + (e.pieza === x[0] && (e.elegida || e.op === "sola")) + '" aria-label="Pieza ' + (+x[0]) + ': ' + esc(x[1]) + '"><img src="img/f/pieza-' + x[0] + '-m.jpg" alt="" loading="lazy"><b>' + (+x[0]) + '</b></button>'; }).join("") + '</div>';
+  }
+  h += '<a class="btn ancho wa" href="' + enlace(pedido(d)) + '" target="_blank" rel="noopener">Pedir por WhatsApp</a>';
+  h += '<p class="nota">Solo para mayores de edad.</p></div></article>';
+  return h;
+}
+function pintar(id) {
+  var d = DEST.find(function (x) { return x.id === id; });
+  var viejo = document.getElementById("p-" + id), tmp = document.createElement("div");
+  var sx = viejo.querySelector(".piezas"); var sl = sx ? sx.scrollLeft : 0;
+  tmp.innerHTML = tarjeta(d); viejo.replaceWith(tmp.firstChild);
+  var nx = document.querySelector("#p-" + id + " .piezas"); if (nx) nx.scrollLeft = sl;
+}
+document.getElementById("destilado").innerHTML = DEST.map(tarjeta).join("");
+document.getElementById("otros").innerHTML = OTROS.map(function (o) {
+  return '<article class="prod"><div class="foto"><img src="' + o.foto + '" alt="' + esc(o.nombre) + '" loading="lazy"></div><div class="cuerpo"><h3>' + esc(o.nombre) + '</h3><p class="precio">' + fmt(o.precio) + '</p><a class="btn ancho wa" href="' + enlace("Hola, quiero pedir: " + o.txt + " (" + fmt(o.precio) + "). ¿Me ayudas con el pedido?") + '" target="_blank" rel="noopener">Pedir</a></div></article>';
+}).join("");
+document.addEventListener("click", function (ev) {
+  var b = ev.target.closest("button[data-d]"); if (!b) return;
+  var id = b.getAttribute("data-d"), e = est[id];
+  if (b.hasAttribute("data-op")) e.op = b.getAttribute("data-op");
+  if (b.hasAttribute("data-color")) e.color = +b.getAttribute("data-color");
+  if (b.hasAttribute("data-pieza")) { e.pieza = b.getAttribute("data-pieza"); e.elegida = true; }
+  pintar(id);
+});
+document.getElementById("cta-empresas").href = enlace("Hola, quiero cotizar [cantidad] regalos de Brindar para [empresa]. Los necesito para el [fecha], con entrega en [uno / varios] domicilios. Código postal: [CP]. ¿Necesitamos factura?: [sí / no].");
+</script>
+</body>
+</html>
