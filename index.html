@@ -91,9 +91,19 @@ footer { padding:18px 0 24px; font-size:.85rem; color:var(--suave); display:grid
 /* Botón fijo */
 .fijo { position:fixed; left:0; right:0; bottom:0; z-index:30; background:rgba(250,247,240,.97); border-top:1px solid var(--linea); padding:10px 14px calc(10px + env(safe-area-inset-bottom)); }
 .fijo .btn { width:100%; max-width:520px; margin:0 auto; display:flex; }
+
+/* Aviso Ancestrum (cinta en movimiento arriba; no fija, no tapa producto ni el botón de WhatsApp) */
+.aviso { background:var(--cereza); color:#fff; overflow:hidden; white-space:nowrap; font:700 1rem/1 var(--cuerpo); }
+.aviso .pista { display:inline-flex; animation: cinta 60s linear infinite; padding:12px 0; }
+.aviso .pista span { padding:0 2.5rem; }
+.aviso .pista b { color:#F6DDA8; }
+@keyframes cinta { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+.aviso:hover .pista { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .aviso { white-space:normal; text-align:center; } .aviso .pista { animation:none; display:block; padding:12px 14px; line-height:1.4; } .aviso .pista span + span { display:none; } }
 </style>
 </head>
 <body>
+<div class="aviso" id="aviso-ancestrum" role="note" aria-label="Nos vemos en Ancestrum, Feria Artesanal del Chocolate: 18, 19 y 20 de diciembre, de 12 a 8 pm, en Francisco Sosa 171, Coyoacán. Mesa 43. Entrada libre."><div class="pista" aria-hidden="true"><span>Nos vemos en <b>Ancestrum · Feria Artesanal del Chocolate</b> · <b>18, 19 y 20 de diciembre</b> · 12 a 8 pm · Francisco Sosa 171, Coyoacán · Mesa 43 · Entrada libre</span><span>Nos vemos en <b>Ancestrum · Feria Artesanal del Chocolate</b> · <b>18, 19 y 20 de diciembre</b> · 12 a 8 pm · Francisco Sosa 171, Coyoacán · Mesa 43 · Entrada libre</span><span>Nos vemos en <b>Ancestrum · Feria Artesanal del Chocolate</b> · <b>18, 19 y 20 de diciembre</b> · 12 a 8 pm · Francisco Sosa 171, Coyoacán · Mesa 43 · Entrada libre</span><span>Nos vemos en <b>Ancestrum · Feria Artesanal del Chocolate</b> · <b>18, 19 y 20 de diciembre</b> · 12 a 8 pm · Francisco Sosa 171, Coyoacán · Mesa 43 · Entrada libre</span></div></div>
 <header class="barra">
   <div class="cont">
     <img src="img/logo-crema.svg" alt="Brindar · Regalos con causa" width="104" height="34">
@@ -244,5 +254,6 @@ document.addEventListener("click", function (ev) {
 });
 document.getElementById("cta-empresas").href = enlace("Hola, quiero cotizar [cantidad] regalos de Brindar para [empresa]. Los necesito para el [fecha], con entrega en [uno / varios] domicilios. Código postal: [CP]. ¿Necesitamos factura?: [sí / no].");
 </script>
+<script>(function(){var a=document.getElementById("aviso-ancestrum");if(a&&new Date()>=new Date("2026-12-21T00:00:00-06:00"))a.remove();})();</script>
 </body>
 </html>
