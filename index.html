@@ -75,6 +75,10 @@ section { padding: 22px 0 8px; }
 .piezas button b { position:absolute; left:4px; top:4px; background:#fffd; font-size:.75rem; padding:0 5px; border-radius:6px; }
 .piezas button[aria-pressed="true"] { border-color:var(--verde); box-shadow:0 0 0 2px var(--verde); }
 .nota { font-size:.85rem; color:var(--suave); }
+.cierre { background:#FBEFF1; border:1.5px solid #8C182C; border-radius:12px; padding:10px 12px; display:grid; gap:3px; font-size:.92rem; color:var(--nogal); }
+.cierre b { color:#8C182C; font-size:.9rem; }
+.cierre strong { color:#8C182C; font-size:1.05rem; }
+.cierre em { font-size:.8rem; color:var(--suave); font-style:normal; }
 .prod .btn { margin-top:auto; }
 
 /* Empresas */
@@ -192,21 +196,23 @@ var COLORES = [["azul","#2F5C8F","img/f/ceramica-azul.jpg"],["negro","#222","img
 
 var DEST = [
   { id:"minerva", nombre:"Destilado de la maestra Minerva García", origen:"Espadín capón · San Dionisio Ocotepec, Oaxaca · 750 ml",
-    regalo:{ precio:990, foto:"img/f/minerva-lisa.jpg" }, sola:{ precio:590, foto:"img/f/minerva-sola.jpg" } },
+    regalo:{ precio:990, foto:"img/f/minerva-lisa.jpg" }, sola:{ precio:590, foto:"img/f/minerva-sola.jpg" }, cierre:[550,450] },
   { id:"oscar", nombre:"Destilado del maestro Óscar Vázquez", origen:"Espadín capón · San Agustín Amatengo, Oaxaca · 300 ml",
-    regalo:{ precio:990, foto:"img/f/oscar-regalo.jpg" }, sola:{ precio:520, foto:"img/f/oscar-300.jpg" } },
+    regalo:{ precio:990, foto:"img/f/oscar-regalo.jpg" }, sola:{ precio:520, foto:"img/f/oscar-300.jpg" }, cierre:[420,390] },
   { id:"pintada", nombre:"Botella pintada a mano", origen:"Familia Canales · San Martín Tilcajete · destilado de la maestra Minerva García · 750 ml", piezas:true,
-    regalo:{ precio:1490, foto:"img/f/minerva-pintada.jpg" }, sola:{ precio:1120, foto:null } },
+    regalo:{ precio:1490, foto:"img/f/minerva-pintada.jpg" }, sola:{ precio:1120, foto:null }, cierre:[1150,990] },
   { id:"ceramica", nombre:"Destilado en cerámica", origen:"Cerámica yohen hecha a mano en Metepec · destilado del maestro Óscar Vázquez · 300 ml", colores:true,
-    regalo:{ precio:1490, foto:null }, sola:{ precio:1170, foto:null } }
+    regalo:{ precio:1490, foto:null }, sola:{ precio:1170, foto:null }, cierre:[1000,1000] }
 ];
 var OTROS = [
-  { nombre:"Dúo Oaxaca · 750 ml + 300 ml", precio:990, foto:"img/f/duo-oaxaca.jpg", txt:"Dúo Oaxaca: botella lisa 750 ml de la maestra Minerva García y botella 300 ml del maestro Óscar Vázquez, en bolsa con moño y tarjeta" },
-  { nombre:"Saquito de botanas", precio:450, foto:"img/f/saquito.jpg", txt:"Saquito de botanas con moño y tarjeta" },
+  { nombre:"Dúo Oaxaca · 750 ml + 300 ml", precio:990, cierre:850, foto:"img/f/duo-oaxaca.jpg", txt:"Dúo Oaxaca: botella lisa 750 ml de la maestra Minerva García y botella 300 ml del maestro Óscar Vázquez, en bolsa con moño y tarjeta" },
+  { nombre:"Saquito de botanas", precio:450, cierre:390, foto:"img/f/saquito.jpg", txt:"Saquito de botanas con moño y tarjeta" },
   { nombre:"Vino L.A. Cetto + botanas", precio:890, foto:"img/f/vino-la-cetto.jpg", txt:"Regalo con vino L.A. Cetto Cabernet Sauvignon y saquito de botanas" },
   { nombre:"Vino Santo Tomás + botanas", precio:890, foto:"img/f/vino-santo-tomas.jpg", txt:"Regalo con vino Santo Tomás Misión y saquito de botanas" },
   { nombre:"Premium Casa Madero 3V", precio:1300, foto:"img/f/premium-3v.jpg", txt:"Regalo premium con vino Casa Madero 3V y botana premium" }
 ];
+var CIERRE = new Date() < new Date("2026-12-23T13:00:00-06:00");
+var NOTA_C = "Me interesa el precio de cierre de temporada.";
 var est = {};
 DEST.forEach(function (d) { est[d.id] = { op:"regalo", pieza:"01", color:0 }; });
 
@@ -221,13 +227,14 @@ function pedido(d) {
   var t = "Hola, quiero pedir: " + d.nombre + (e.op === "regalo" ? ", regalo con saquito de botanas" : ", botella sola con moño y tarjeta") + " (" + fmt(p) + ")";
   if (d.piezas) t += ", pieza " + (+e.pieza);
   if (d.colores) t += ", color " + COLORES[e.color][0];
-  return t + ". ¿Me ayudas con el pedido?";
+  return t + ". " + (CIERRE ? NOTA_C + " " : "") + "¿Me ayudas con el pedido?";
 }
 function tarjeta(d) {
   var e = est[d.id], p = d[e.op].precio;
   var h = '<article class="prod" id="p-' + d.id + '"><div class="foto"><img src="' + fotoDe(d) + '" alt="' + esc(d.nombre) + '"' + (d.id === "minerva" ? '' : ' loading="lazy"') + '>' + (d.piezas ? '<span class="etq">Piezas únicas</span>' : '') + '</div><div class="cuerpo">';
   h += '<h3>' + esc(d.nombre) + '</h3><p class="origen">' + esc(d.origen) + '</p>';
-  h += '<p class="precio">' + fmt(p) + '<small>envío aparte</small></p>';
+  h += '<p class="precio">' + fmt(p) + '<small>' + (CIERRE ? 'precio de lista · ' : '') + 'envío aparte</small></p>';
+  if (CIERRE && d.cierre) h += '<div class="cierre"><b>Precio de cierre de temporada · 21 al 23 dic</b><span>1 botella + 2 botanas: <strong>' + fmt(d.cierre[0]) + '</strong></span><span>Llevando 2 botellas o más: <strong>' + fmt(d.cierre[1]) + ' c/u</strong></span><em>Después del 23 vuelve el precio de lista.</em></div>';
   h += '<div class="opc" role="group" aria-label="Presentación">' +
     '<button type="button" data-d="' + d.id + '" data-op="regalo" aria-pressed="' + (e.op === "regalo") + '">Con saquito<span>' + fmt(d.regalo.precio) + '</span></button>' +
     '<button type="button" data-d="' + d.id + '" data-op="sola" aria-pressed="' + (e.op === "sola") + '">Botella sola<span>' + fmt(d.sola.precio) + '</span></button></div>';
@@ -251,7 +258,7 @@ function pintar(id) {
 }
 document.getElementById("destilado").innerHTML = DEST.map(tarjeta).join("");
 document.getElementById("otros").innerHTML = OTROS.map(function (o) {
-  return '<article class="prod"><div class="foto"><img src="' + o.foto + '" alt="' + esc(o.nombre) + '" loading="lazy"></div><div class="cuerpo"><h3>' + esc(o.nombre) + '</h3><p class="precio">' + fmt(o.precio) + '</p><a class="btn ancho wa" href="' + enlace("Hola, quiero pedir: " + o.txt + " (" + fmt(o.precio) + "). ¿Me ayudas con el pedido?") + '" target="_blank" rel="noopener">Pedir</a></div></article>';
+  return '<article class="prod"><div class="foto"><img src="' + o.foto + '" alt="' + esc(o.nombre) + '" loading="lazy"></div><div class="cuerpo"><h3>' + esc(o.nombre) + '</h3><p class="precio">' + fmt(o.precio) + (CIERRE && o.cierre ? '<small>lista</small>' : '') + '</p>' + (CIERRE && o.cierre ? '<div class="cierre"><b>Cierre de temporada</b><span><strong>' + fmt(o.cierre) + '</strong> del 21 al 23 dic</span></div>' : '') + '<a class="btn ancho wa" href="' + enlace("Hola, quiero pedir: " + o.txt + " (" + fmt(o.precio) + "). " + (CIERRE && o.cierre ? NOTA_C + " " : "") + "¿Me ayudas con el pedido?") + '" target="_blank" rel="noopener">Pedir</a></div></article>';
 }).join("");
 document.addEventListener("click", function (ev) {
   var b = ev.target.closest("button[data-d]"); if (!b) return;
