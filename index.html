@@ -113,6 +113,18 @@ footer { padding:18px 0 24px; font-size:.85rem; color:var(--suave); display:grid
 @keyframes cinta { from { transform:translateX(0); } to { transform:translateX(-50%); } }
 .aviso:hover .pista { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .aviso { white-space:normal; text-align:center; } .aviso .pista { animation:none; display:block; padding:12px 14px; line-height:1.4; } .aviso .pista span + span { display:none; } }
+
+/* Pausa entre temporadas (desde el 28 dic 2026) */
+#pausa { padding: 26px 0 10px; display:grid; gap:14px; }
+#pausa .foto { aspect-ratio: 4/5; border-radius:16px; overflow:hidden; max-width:420px; width:100%; margin:0 auto; }
+#pausa .ceja { color:var(--oro-texto); font-weight:700; letter-spacing:.06em; text-transform:uppercase; font-size:.85rem; }
+#pausa h1 { font-size:2rem; color:var(--verde); }
+#pausa p { font-size:1.05rem; }
+#pausa .acciones { display:grid; gap:10px; margin-top:4px; }
+#pausa .btn.borde { background:#fff; color:var(--verde); }
+body:not(.pausa) .solo-pausa { display:none !important; }
+body.pausa .sin-pausa, body.pausa .aviso, body.pausa .entrada, body.pausa .fijo, body.pausa main > section:not(#pausa) { display:none !important; }
+body.pausa { padding-bottom:0; }
 </style>
 </head>
 <body>
@@ -120,12 +132,24 @@ footer { padding:18px 0 24px; font-size:.85rem; color:var(--suave); display:grid
 <header class="barra">
   <div class="cont">
     <img src="img/logo-crema.svg" alt="Brindar · Regalos con causa" width="104" height="34">
-    <a class="btn claro" href="#empresas">Empresas</a>
+    <a class="btn claro sin-pausa" href="#empresas">Empresas</a>
   </div>
 </header>
 <p class="entrada">Regalos con <b>destilado de agave de Oaxaca</b> · listos con moño y tarjeta · <b>en CDMX en 48 h</b></p>
 
 <main class="cont">
+  <section id="pausa" class="solo-pausa" aria-labelledby="h-pausa">
+    <div class="foto"><img src="img/f/minerva-pintada.jpg" alt="Botella pintada a mano por la Familia Canales, con destilado de agave de la maestra Minerva García, en bolsa con moño y tarjeta"></div>
+    <p class="ceja">Temporada cerrada</p>
+    <h1 id="h-pausa">Brindar vuelve en 2027</h1>
+    <p>Gracias a todas las personas que regalaron Brindar en esta primera edición: la cirugía de glaucoma ya se realizó.</p>
+    <p>Volvemos en 2027 con nuevos regalos y una nueva causa. Escríbenos y te avisamos primero.</p>
+    <div class="acciones">
+      <a class="btn ancho" href="https://ig.me/m/brindar.regalos" target="_blank" rel="noopener">Escríbenos por Instagram</a>
+      <a class="btn ancho borde" href="mailto:brindar.regalos@gmail.com?subject=Av%C3%ADsenme%20cuando%20vuelva%20Brindar">Escríbenos por correo</a>
+    </div>
+    <p class="nota">En enero y febrero no tomamos pedidos. Te respondemos en unos días.</p>
+  </section>
   <section aria-labelledby="h-destilado">
     <h2 class="titulo" id="h-destilado">Regalos con destilado de agave</h2>
     <div class="rejilla" id="destilado"></div>
@@ -178,8 +202,10 @@ footer { padding:18px 0 24px; font-size:.85rem; color:var(--suave); display:grid
   </section>
 
   <footer>
-    <p><b>WhatsApp:</b> <a href="https://wa.me/525510786572" target="_blank" rel="noopener">55 1078 6572</a> · <a href="https://www.instagram.com/brindar.regalos/" target="_blank" rel="noopener">Instagram @brindar.regalos</a></p>
-    <p>Venta de bebidas alcohólicas solo a mayores de 18 años. Evite el exceso. Precios finales con IVA; envío no incluido.</p>
+    <p class="sin-pausa"><b>WhatsApp:</b> <a href="https://wa.me/525510786572" target="_blank" rel="noopener">55 1078 6572</a> · <a href="https://www.instagram.com/brindar.regalos/" target="_blank" rel="noopener">Instagram @brindar.regalos</a></p>
+    <p class="solo-pausa"><a href="https://www.instagram.com/brindar.regalos/" target="_blank" rel="noopener">Instagram @brindar.regalos</a> · <a href="mailto:brindar.regalos@gmail.com">brindar.regalos@gmail.com</a></p>
+    <p>El abuso en el consumo de este producto es nocivo para la salud · Solo para mayores de edad.</p>
+    <p class="sin-pausa">Precios finales con IVA. Envío no incluido.</p>
   </footer>
 </main>
 
@@ -271,5 +297,6 @@ document.addEventListener("click", function (ev) {
 document.getElementById("cta-empresas").href = enlace("Hola, quiero cotizar [cantidad] regalos de Brindar para [empresa]. Los necesito para el [fecha], con entrega en [uno / varios] domicilios. Código postal: [CP]. ¿Necesitamos factura?: [sí / no].");
 </script>
 <script>(function(){var a=document.getElementById("aviso-cierre");if(a&&new Date()>=new Date("2026-12-23T13:00:00-06:00"))a.remove();})();</script>
+<script>(function(){var q=/[?&]pausa=1/.test(location.search);if(q||new Date()>=new Date("2026-12-28T00:00:00-06:00"))document.body.classList.add("pausa");})();</script>
 </body>
 </html>
